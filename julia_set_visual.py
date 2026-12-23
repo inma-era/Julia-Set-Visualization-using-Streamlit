@@ -42,7 +42,7 @@ def generate_julia(f, width, height,im_max,real_max, max_iterations = 255, escap
                 n -= 1
 
             if n < max_iterations:
-                v = n + 1 - np.log(np.log(abs(z)))/ np.log(2) 
+                v = n - np.log(np.log(abs(z)))/ np.log(2) 
             else:
                 v = 0
             v_array.append(v)
@@ -51,11 +51,13 @@ def generate_julia(f, width, height,im_max,real_max, max_iterations = 255, escap
     vmax = max(v_array)
 
     v_array = [(v - vmin) / (vmax - vmin)  for v in v_array]
+    hsv_colormap_array = [((v * 360)**1.5) % 360, 100, v * 100 for v in v_array]
 
 
 
-
+"""
 with col1:
     image = generate_julia(f,width, height, im_max, real_max)
     pil_image = Image.fromarray(image, mode="L")
     st.image(pil_image, caption=f"c = 0 + {f}i", use_container_width=True)
+"""
